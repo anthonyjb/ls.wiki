@@ -65,6 +65,8 @@ For spacecraft there is a special case texture that is used to apply decals to t
 
 The first requirement when baking textures is that you use the cycles engine not the Eevee engine, in fact switching to use the Cycles engine for your projects would be my recommendation overall as it seems better suited to low poly modelling and generating textures to accompany them. To change the engine select the Render properties tab (right pane, lower section) and then for Render Engine select Cycles.
 
+> **NOTE** You cannot bake a texture for an object unless the UV map is in place for it.
+
 Textures are baked within shading mode (so enter Shading mode). To bake a texture you'll need to add an Image texture node within the active material of the object you are trying to bake, then add an image using the Image texture node you just added (remember the size specifications of 2048 x 2048 px given earlier). This is the image we'll be baking to.
 
 To perform the bake, with the object and image texture node selected, open the Render properties tab, open the Bake section, set the Bake Type to Ambient Occlusion and then select the Bake button. This may take a few seconds, a progress bar will appear at the centre of the bottom of the UI.
