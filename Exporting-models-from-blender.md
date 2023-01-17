@@ -56,7 +56,7 @@ Normal maps can be used to add additional details (usually fine details like pan
 ![image](https://user-images.githubusercontent.com/3046287/212586385-c7cfc601-8fe1-4fb4-b360-79b8952943ed.png)
 
 ### Decals (decals.png)
-For spacecraft there is a special case texture that for apply decals to the object that can be recolored via gdscript (e.g the player can set their own colours as part of the pilot setup). Decals textures should be a single transparent texture with the decals marked out in 2 different colors, either #FFFF00 or #00FFFF. Any colors other than these will be ignored.
+For spacecraft there is a special case texture that is used to apply decals to the object that can be recolored via gdscript (e.g the player can set their own colours as part of the pilot setup). The Ddcals textures should be a single transparent texture with the decals marked out in 2 different colors, either #FFFF00 or #00FFFF. Any colors other than these will be ignored.
 
 ![image](https://user-images.githubusercontent.com/3046287/212586403-37eb2b59-8067-47c8-9f76-3a2fab8d90ac.png)
 
