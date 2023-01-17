@@ -1,7 +1,7 @@
 I'll preface this by saying this information is likely to change in future both when we move to Godot 4, as our understanding of Blender and Godot increase and if the requirements of our models (which for lightspeed at least are pretty basic) grow more complex (e.g animations, custom data, etc.). But we have to start somewhere and so for now this is the process to use when exporting your 3D models from blender.
 
 # What is exported from blender
-The following is a list of what data is exported from blender including the purpose of the data, the format it is saved in and how to export it.
+The following is a list of what data can be exported from blender including the purpose of the data, the format it is saved in and how to export it.
 
 ## The scene (.glb)
 The first item of data you'll export from blender will be your scene. This can contain one or more objects, however, it should only ever contain objects that are related, so for example a turret and it's stand are related but two spacecraft wouldn't be. You should not export lights or camera (or any other non-visible objects) from your scene. As we haven't exported a multi object scene yet I'm unsure as to whether it is better for the development team if the objects are exported separately or jointly, once we've done the turret model we'll be in a better place to judge but I suspect that it will depend on the complexity of the functionality of the object within godot (collisions, physics etc).
@@ -22,10 +22,12 @@ A dialog will popup that includes a number of export options on the right, you'l
 
 The filename you use should be the same as that of the primary objec, for example Turret.glb in most cases, however, where there are multiple models for the same object (such as for asteroids or spacecraft) a number should be postfixed to filename (e.g Spacecraft01.glb), speak to the development team to determine the number as it may need to match a predefined Id (I recommend naming the blender file (.blend) itself the same).
 
-## Textures in general (.png)
+## Textures in general (.png) 
 At the moment I recommend texture images are set at 2048 x 2048 px in size, this might be on the large size but it's easier to scale down (not so easy to scale up), however, for this reason I also recommend leaving plenty of space between islands within your UV map, this is important if we want to scale the textures down later, but also for mip mapping (where the game engine auto shrinks textures when a model is further away). Save textures as PNGs, PNGs are lossless and support alpha if required.
 
-### Color texture
+The texture requirements will likely change from project to project, however, for lightspeed all of the textures listed here are require for spacecraft, for other man-made objects it's likely you'd require all but the decal textures, and for organic objects it's likely you'd require color, AO and normals.
+
+### Color texture [Required]
 The color (yep we use the american spelling because the blender and godot use the american spelling) is what it sounds like,  the base texture map that provides color for an object(s) in the scene.
 
 ![image](https://user-images.githubusercontent.com/3046287/212586277-53f05fdf-65aa-4395-9107-cb4b6b9c99ee.png)
