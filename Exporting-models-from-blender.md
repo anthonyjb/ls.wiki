@@ -1,4 +1,4 @@
-I'll preface this by saying this information is likely to change in future both when we move to Godot 4, as our understanding of Blender and Godot increase and if the requirements of our models (which for lightspeed at least are pretty basic) grow more complex (e.g animations, custom data, etc.). But we have to start somewhere and so for now this is the process you should use when exporting your 3D models from blender.
+I'll preface this by saying this information is likely to change in future both when we move to Godot 4, as our understanding of Blender and Godot increase and if the requirements of our models (which for lightspeed at least are pretty basic) grow more complex (e.g animations, custom data, etc.). But we have to start somewhere and so for now this is the process to use when exporting your 3D models from blender.
 
 # What is exported from blender
 The following is a list of what data is exported from blender including the purpose of the data, the format it is saved in and how to export it.
