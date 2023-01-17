@@ -46,7 +46,7 @@ If this texture is kept separate we use godot's material detail feature (applyin
 ![image](https://user-images.githubusercontent.com/3046287/212586330-499d23aa-7f77-4691-95fd-13c2cfd27be3.png)
 
 ### Emissions (emissions.png)
-Emissions don't actually emit light so this the name is a little misleading, I would describe emissions as a way to paint certain areas of a model as unshaded, that is the color is unaffected by light (and shadows) so if you add a white block to the emissions texture it will appear 100% white in the game no matter what, it will be unaffected by any shadow cast or AO. Emission maps are useful for representing thruster jets or lighting on an object, one thing to remember is that because it does not actually emit light (at least not by default, I'm looking into this) you may need to include falloff from the light emitting areas within the texture or the effect may look unrealistic. 
+Emissions don't actually emit light so this the name is a little misleading, I would describe emissions as a way to paint certain areas of a model as unshaded, that is the color is unaffected by light (and shadows) so if you add a white block to the emissions texture it will appear 100% white in the game no matter what, it will be unaffected by any shadow cast or AO. Emission maps are useful for representing thruster jets or lighting on an object, one thing to remember is that because it does not actually emit light you will need to include falloff/bleed from the light emitting areas within the texture or the effect may look sharp/unrealistic. 
 
 ![image](https://user-images.githubusercontent.com/3046287/212586439-4669fb0e-5741-4c64-82f9-63f434113fe8.png)
 
