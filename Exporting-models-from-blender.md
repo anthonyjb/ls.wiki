@@ -39,7 +39,9 @@ Shadows in godot are projected not ray cast, that means they are simple, they do
 ![image](https://user-images.githubusercontent.com/3046287/212586302-d86551b7-1427-46a3-b6e8-ba4a93fb5301.png)
 
 ### Edges (edges.png) (or cavities)
-Edges attempts to produce an effect similar to blenders viewport cavity effect (which you likely have enabled when viewing your scene). It adds highlights to the edges of objects within your scene and can either be baked into the color texture (by using gimp to overlay them the color texture for example) or can be applied in an overlay texture. If this texture is kept separate we use godot's material detail feature (applying the edges texture as both a mask and albedo), this is more convenient because it means you don't need to manually combine the color and edges textures as part of the process, however, it might have a noticalbe negative impact on performance and if so we may revert to requiring it to be baked into the color texture. There's a separate article on how to generate an edges texture in blender (the good news is it's a simple and automated process).
+Edges attempts to produce an effect similar to blenders viewport cavity effect (which you likely have enabled when viewing your scene). It adds highlights to the edges of objects within your scene and can either be baked into the color texture (by using gimp to overlay the edges texture on to the color texture) or can be applied as a details mask and texture against a material in godot. 
+
+If this texture is kept separate we use godot's material detail feature (applying the edges texture as both a mask and albedo), this is more convenient because it means you don't need to manually combine the color and edges textures as part of the process, however, if it turns out that there's a negative impact on performance for this may revert to requiring it to be baked into the color texture. There's a separate article on how to generate an edges texture in blender (the good news is it's a simple and automated process).
 
 ![image](https://user-images.githubusercontent.com/3046287/212586330-499d23aa-7f77-4691-95fd-13c2cfd27be3.png)
 
