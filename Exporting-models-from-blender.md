@@ -34,16 +34,23 @@ The color (yep we use the american spelling because blender and godot use the am
 ![image](https://user-images.githubusercontent.com/3046287/212586277-53f05fdf-65aa-4395-9107-cb4b6b9c99ee.png)
 
 ### AO (ao.png) (ambient occlusion)
-Shadows in godot are projected not ray cast, that means they are simple, they don't support features that you would see in a blender render such as fall off, instead they look like single intensity shadows with at best blurry edges. To help create the illusion of better quality shadows we can use an ambient occlusion texture. This is a texture baked (generated) by blender rendering the shadows (with a ray cast) based on an ambient light source (a light from all directions).  There's a separate article on how to generate an AO texture in blender (the good news is it's a simple and automated process).
+Shadows in godot are projected not ray cast, that means they are simple, they don't support features that you would see in a blender render such as fall off, instead they look like single intensity shadows with at best blurry edges. To help create the illusion of better quality shadows we can use an ambient occlusion texture. This is a texture baked (generated) by blender rendering the shadows (with a ray cast) based on an ambient light source (a light from all directions).
 
 ![image](https://user-images.githubusercontent.com/3046287/212586302-d86551b7-1427-46a3-b6e8-ba4a93fb5301.png)
+
+To bake an AO texture watch the video on generating an edge texture and read the section on baking your textures at the bottom if this page, once you've done this take a look at the material node graph below which shows you how to set up your nodes for ao rendering.
+
+![image](https://user-images.githubusercontent.com/3046287/213018245-38e687a6-d18a-4ae1-bb22-8ff71d7c62b1.png)
+
 
 ### Edges (edges.png) (or cavities)
 Edges attempts to produce an effect similar to blenders viewport cavity effect (which you likely have enabled when viewing your scene). It adds highlights to the edges of objects within your scene and can either be baked into the color texture (by using gimp to overlay the edges texture on to the color texture) or can be applied as a details mask and texture against a material in godot. 
 
-If this texture is kept separate we use godot's material detail feature (applying the edges texture as both a mask and albedo), this is more convenient because it means you don't need to manually combine the color and edges textures as part of the process, however, if it turns out that there's a negative impact on performance for this may revert to requiring it to be baked into the color texture. To generate/bake an edges node in blender follow the steps in this video tutorial: https://www.youtube.com/watch?v=JMMy-xqrwdw if you prefer to watch a video..
+If this texture is kept separate we use godot's material detail feature (applying the edges texture as both a mask and albedo), this is more convenient because it means you don't need to manually combine the color and edges textures as part of the process, however, if it turns out that there's a negative impact on performance for this may revert to requiring it to be baked into the color texture. 
 
 ![image](https://user-images.githubusercontent.com/3046287/212586330-499d23aa-7f77-4691-95fd-13c2cfd27be3.png)
+
+To generate/bake an edges node in blender follow the steps in this video tutorial: https://www.youtube.com/watch?v=JMMy-xqrwdw if you prefer to watch a video..
 
 ### Emissions (emissions.png)
 Emissions don't actually emit light so this the name is a little misleading, I would describe emissions as a way to paint certain areas of a model as unshaded, that is the color is unaffected by light (and shadows) so if you add a white block to the emissions texture it will appear 100% white in the game no matter what, it will be unaffected by any shadow cast or AO. Emission maps are useful for representing thruster jets or lighting on an object, one thing to remember is that because it does not actually emit light you will need to include falloff/bleed from the light emitting areas within the texture or the effect may look sharp/unrealistic. 
@@ -65,7 +72,7 @@ For spacecraft there is a special case texture that is used to apply decals to t
 
 The first requirement when baking textures is that you use the cycles engine not the Eevee engine, in fact switching to use the Cycles engine for your projects would be my recommendation overall as it seems better suited to low poly modelling and generating textures to accompany them. To change the engine select the Render properties tab (right pane, lower section) and then for Render Engine select Cycles.
 
-> **NOTE** You cannot bake a texture for an object unless the UV map is in place for it.
+> **NOTE** You cannot bake a texture for an object unless the UV map is in place for it. Also baking can take a VERY long time if you leave the standard parameters in place, under Render properties > Sampling > Render set the Max samples to 32.
 
 Textures are baked within shading mode (so enter Shading mode). To bake a texture you'll need to add an Image texture node within the active material of the object you are trying to bake, then add an image using the Image texture node you just added (remember the size specifications of 2048 x 2048 px given earlier). This is the image we'll be baking to.
 
