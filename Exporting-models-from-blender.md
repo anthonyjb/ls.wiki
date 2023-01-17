@@ -71,5 +71,6 @@ To perform the bake, with the object and texture selected open the Render proper
 
 Once your texture has been baked it should be displayed in the bottom right quadrant of the screen, from here you can save the texture out via the hamburger menu > Image > Save as...
 
+![image](https://user-images.githubusercontent.com/3046287/213015454-6ed2d9a4-56f1-4233-bf31-1b2277434bce.png)
 
 
