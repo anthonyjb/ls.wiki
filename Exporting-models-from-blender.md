@@ -29,7 +29,7 @@ The texture requirements will likely change from project to project, however, fo
 s, and for organic objects it's likely you'd require color, AO and normals.
 
 ### Color texture (color.png)
-The color (yep we use the american spelling because the blender and godot use the american spelling) is what it sounds like,  the base texture map that provides color for an object(s) in the scene.
+The color (yep we use the american spelling because blender and godot use the american spelling) is what it sounds like,  the base texture map that provides color for an object(s) in the scene.
 
 ![image](https://user-images.githubusercontent.com/3046287/212586277-53f05fdf-65aa-4395-9107-cb4b6b9c99ee.png)
 
