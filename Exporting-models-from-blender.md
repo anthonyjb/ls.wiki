@@ -25,7 +25,8 @@ The filename you use should be the same as that of the primary object, for examp
 ## Textures in general (.png) 
 At the moment I recommend texture images are set at 2048 x 2048 px in size, this might be on the large size but it's easier to scale down (not so easy to scale up), however, for this reason I also recommend leaving plenty of space between islands within your UV map, this is important if we want to scale the textures down later, but also for mipmapping (where the game engine auto shrinks textures when a model is further away). Save textures as PNGs, PNGs are lossless and support alpha if required.
 
-The texture requirements will likely change from project to project, however, for lightspeed all of the textures listed here are require for spacecraft, for other man-made objects it's likely you'd require all but the decal textures, and for organic objects it's likely you'd require color, AO and normals.
+The texture requirements will likely change from project to project, however, for lightspeed all of the textures listed here are require for spacecraft, for other man-made objects it's likely you'd require all but the decal texture
+s, and for organic objects it's likely you'd require color, AO and normals.
 
 ### Color texture (color.png)
 The color (yep we use the american spelling because the blender and godot use the american spelling) is what it sounds like,  the base texture map that provides color for an object(s) in the scene.
@@ -48,7 +49,7 @@ Emissions don't actually emit light so this the name is a little misleading, I w
 ![image](https://user-images.githubusercontent.com/3046287/212586439-4669fb0e-5741-4c64-82f9-63f434113fe8.png)
 
 ### Normals (normals.png)
-Normal maps can be used to add additional details (usually fine details like panel edges) to an object without increasing the polygon count (they work similar to depth maps but in a normal map RGB information represents the XYZ c0ordinates of a point. I've not had much of a play with normal maps, typically you bake them in blender from a higher resolution version of your model (not an approach we'll be looking to take at this time), but in experimenting it's possible to create normals maps for simple details (such as panel seams) by manually tracing the lines drawn on a color map into a separate image using the relevant RGB values. I imagine this is something that can be improved over time, but even with my limited time creating experimenting with them their potential to add detail  is clear (especially for the close up view in the pilot setup).
+Normal maps can be used to add additional details (usually fine details like panel edges) to an object without increasing the polygon count (they work similar to depth maps but in a normal map RGB information represents the XYZ c0ordinates of a point. I've not had much of a play with normal maps, typically you bake them in blender from a higher resolution version of your model (not an approach we'll be looking to take at this time), but in experimenting it's possible to create normals maps for simple details (such as panel seams) by manually tracing the lines drawn on a color map into a separate image using the relevant RGB values. I imagine this is something that can be improved over time, but even with my limited time creating experimenting with them their potential to add detail is clear (especially for the close up view in the pilot setup).
 
 ![image](https://user-images.githubusercontent.com/3046287/212586385-c7cfc601-8fe1-4fb4-b360-79b8952943ed.png)
 
